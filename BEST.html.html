@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEST SMPIT Fitrah Hanniah</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#050505;
+color:white;
+overflow-x:hidden;
+}
+
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:16px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,.82);
+backdrop-filter:blur(14px);
+z-index:999;
+border-bottom:1px solid rgba(212,175,55,.2);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:14px;
+}
+
+.logo img{
+width:58px;
+height:58px;
+border-radius:50%;
+object-fit:cover;
+border:2px solid #d4af37;
+}
+
+.logo-text h1{
+font-size:32px;
+color:#d4af37;
+line-height:1;
+}
+
+.logo-text span{
+font-size:12px;
+color:#ddd;
+}
+
+nav{
+display:flex;
+gap:16px;
+flex-wrap:wrap;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-size:13px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+nav a:hover{
+color:#d4af37;
+}
+
+.page{
+display:none;
+min-height:100vh;
+padding:130px 8% 80px;
+animation:fadePage .7s cubic-bezier(.22,1,.36,1);
+}
+
+.page.active{
+display:block;
+}
+
+@keyframes fadePage{
+from{
+opacity:0;
+transform:translateY(35px) scale(.98);
+filter:blur(8px);
+}
+to{
+opacity:1;
+transform:translateY(0) scale(1);
+filter:blur(0);
+}
+}
+
+.hero{
+min-height:88vh;
+background:
+linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.82)),
+url('images/banner.jpeg');
+background-size:cover;
+background-position:center;
+border-radius:34px;
+display:flex;
+align-items:center;
+padding:0 7%;
+box-shadow:0 25px 80px rgba(0,0,0,.55);
+}
+
+.hero-content{
+max-width:720px;
+}
+
+.hero-content h2{
+font-size:72px;
+line-height:1.08;
+margin-bottom:20px;
+}
+
+.gold{
+color:#d4af37;
+}
+
+.hero-content p{
+font-size:18px;
+color:#ddd;
+line-height:1.8;
+margin-bottom:35px;
+}
+
+.btn{
+display:inline-block;
+padding:14px 34px;
+border:1px solid #d4af37;
+border-radius:40px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+text-decoration:none;
+}
+
+.btn:hover{
+background:#d4af37;
+color:black;
+transform:translateY(-4px);
+}
+
+.title{
+text-align:center;
+margin-bottom:50px;
+}
+
+.title h2{
+font-size:42px;
+color:#d4af37;
+margin-bottom:10px;
+}
+
+.title p{
+color:#ccc;
+}
+
+.cards,
+.profile-grid,
+.event-gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.card,
+.profile-card,
+.event-card{
+background:linear-gradient(145deg,#0b0b0b,#151515);
+border:1px solid rgba(212,175,55,.18);
+border-radius:26px;
+padding:22px;
+transition:.35s;
+overflow:hidden;
+box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+.card:hover,
+.profile-card:hover,
+.event-card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 35px rgba(212,175,55,.14);
+border-color:rgba(212,175,55,.38);
+}
+
+.card h3,
+.profile-card h3,
+.event-card h3{
+color:#d4af37;
+font-size:22px;
+margin-bottom:10px;
+}
+
+.card p,
+.profile-card p,
+.event-card p{
+color:#ccc;
+line-height:1.7;
+font-size:15px;
+}
+
+.card img,
+.event-card img,
+.profile-card img{
+width:100%;
+height:auto;
+max-height:380px;
+object-fit:contain;
+border-radius:18px;
+background:#000;
+margin-bottom:15px;
+display:block;
+}
+
+.event-card{
+padding:0;
+}
+
+.event-card img{
+height:240px;
+max-height:none;
+object-fit:cover;
+border-radius:26px 26px 0 0;
+margin-bottom:0;
+}
+
+.event-content{
+padding:22px;
+}
+
+.division-block{
+margin-bottom:85px;
+}
+
+.division-block h2{
+font-size:34px;
+color:#d4af37;
+text-align:center;
+margin-bottom:30px;
+}
+
+.member-name{
+display:block;
+font-size:15px;
+font-weight:bold;
+color:#fff;
+margin-bottom:12px;
+}
+
+.top-leader{
+max-width:800px;
+margin:auto;
+grid-template-columns:repeat(2,1fr);
+}
+
+.single-center{
+max-width:380px;
+margin:auto;
+grid-template-columns:1fr;
+}
+
+.year-selector,
+.division-menu{
+display:flex;
+justify-content:center;
+gap:14px;
+flex-wrap:wrap;
+margin-bottom:45px;
+}
+
+.year-selector button,
+.division-menu button{
+padding:13px 24px;
+border-radius:16px;
+border:1px solid rgba(212,175,55,.28);
+background:#111;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.year-selector button:hover,
+.year-selector button.active,
+.division-menu button:hover,
+.division-menu button.active{
+background:#d4af37;
+color:#111;
+}
+
+.period,
+.division-panel{
+display:none;
+opacity:0;
+transform:translateY(18px) scale(.985);
+filter:blur(7px);
+}
+
+.period.active,
+.division-panel.active{
+display:block;
+animation:smoothRender .55s cubic-bezier(.22,1,.36,1) forwards;
+}
+
+@keyframes smoothRender{
+from{
+opacity:0;
+transform:translateY(18px) scale(.985);
+filter:blur(7px);
+}
+to{
+opacity:1;
+transform:translateY(0) scale(1);
+filter:blur(0);
+}
+}
+
+.feedback-frame{
+max-width:720px;
+margin:auto;
+padding:3px;
+border-radius:30px;
+background:linear-gradient(135deg,#d4af37,rgba(212,175,55,.12),#d4af37);
+box-shadow:0 0 45px rgba(212,175,55,.15);
+}
+
+.feedback-frame iframe{
+width:100%;
+height:500px;
+border:none;
+border-radius:28px;
+background:#111;
+}
+
+footer{
+padding:35px;
+text-align:center;
+background:#000;
+border-top:1px solid rgba(212,175,55,.15);
+color:#999;
+}
+
+@media(max-width:900px){
+header{
+flex-direction:column;
+gap:14px;
+}
+
+nav{
+justify-content:center;
+}
+
+.hero-content h2{
+font-size:46px;
+}
+
+.top-leader{
+grid-template-columns:1fr;
+}
+}
+
+@media(max-width:600px){
+.page{
+padding:150px 6% 70px;
+}
+
+.hero{
+padding:45px 7%;
+}
+
+.hero-content h2{
+font-size:38px;
+}
+
+.title h2{
+font-size:30px;
+}
+
+.feedback-frame iframe{
+height:650px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+<img src="images/logo.jpeg">
+<div class="logo-text">
+<h1>BEST</h1>
+<span>BADAN EKSEKUTIF SISWA TERPADU<br>SMPIT FITRAH HANNIAH</span>
+</div>
+</div>
+
+<nav>
+<a onclick="showPage('beranda')">BERANDA</a>
+<a onclick="showPage('tentang')">TENTANG</a>
+<a onclick="showPage('program')">PROGRAM</a>
+<a onclick="showPage('prestasi')">PRESTASI</a>
+<a onclick="showPage('event')">EVENT</a>
+<a onclick="showPage('kepengurusan')">KEPENGURUSAN</a>
+<a onclick="showPage('saran')">KRITIK & SARAN</a>
+</nav>
+</header>
+
+<section id="beranda" class="page active">
+<div class="hero">
+<div class="hero-content">
+<h2>GENERASI<br><span class="gold">BERAKHLAK</span><br>DAN BERPRESTASI</h2>
+<p>BEST SMPIT Fitrah Hanniah hadir sebagai organisasi siswa yang aktif, kreatif, islami, dan menjadi wadah pengembangan karakter serta kepemimpinan siswa.</p>
+<a class="btn" onclick="showPage('tentang')">SELENGKAPNYA</a>
+</div>
+</div>
+</section>
+
+<section id="tentang" class="page">
+<div class="title">
+<h2>Tentang Kami</h2>
+<p>Mengenal organisasi BEST</p>
+</div>
+
+<div class="card">
+<h3>Profil Organisasi</h3>
+<p>BEST atau Badan Eksekutif Siswa Terpadu merupakan organisasi siswa SMPIT Fitrah Hanniah yang bertujuan membangun karakter islami, jiwa kepemimpinan, kreativitas, dan semangat kebersamaan antar siswa.</p>
+<br>
+<p>Melalui berbagai program dan kegiatan, BEST menjadi tempat bagi siswa untuk berkembang dalam bidang akademik, keagamaan, sosial, kepemimpinan, dan pengembangan diri.</p>
+</div>
+</section>
+
+<section id="program" class="page">
+<div class="title">
+<h2>Program Organisasi</h2>
+<p>Program unggulan BEST</p>
+</div>
+
+<div class="cards">
+<div class="card"><h3>Iman & Taqwa</h3><p>Kajian islami, pembiasaan ibadah, dan kegiatan keagamaan siswa.</p></div>
+<div class="card"><h3>Ilmu & Prestasi</h3><p>Mendorong siswa aktif dalam akademik dan perlombaan.</p></div>
+<div class="card"><h3>Akhlak & Kepedulian</h3><p>Membentuk siswa disiplin, santun, dan peduli sesama.</p></div>
+<div class="card"><h3>Leadership</h3><p>Melatih kepemimpinan, komunikasi, dan kerja sama antar siswa.</p></div>
+</div>
+</section>
+
+<section id="prestasi" class="page">
+<div class="title">
+<h2>Prestasi</h2>
+<p>Pencapaian dan kebanggaan siswa</p>
+</div>
+
+<div class="cards">
+<div class="card">
+<img src="images/prestasi/prestasi 1.jpg">
+<h3>Prestasi Akademik</h3>
+<p>Siswa aktif mengikuti perlombaan tingkat sekolah maupun luar sekolah.</p>
+</div>
+
+<div class="card">
+<img src="images/prestasi/prestasi 2.jpg">
+<h3>Prestasi Keagamaan</h3>
+<p>Berprestasi dalam tahfidz, ceramah, dan kegiatan lomba islami.</p>
+</div>
+
+<div class="card">
+<img src="prestasi/prestasi 3.jpg">
+<h3>Kepemimpinan</h3>
+<p>Aktif menjalankan kegiatan organisasi dengan disiplin dan bertanggung jawab.</p>
+</div>
+</div>
+</section>
+
+<section id="event" class="page">
+<div class="title">
+<h2>Event Organisasi</h2>
+<p>Dokumentasi kegiatan BEST</p>
+</div>
+
+<div class="event-gallery">
+<div class="event-card">
+<img src="images/Pemira.JPG">
+<div class="event-content">
+<h3>Pemilihan Raya Ketua Dan Wakil Ketua BEST 7</h3>
+<p>Kegiatan pelatihan dasar kepemimpinan untuk membentuk karakter, kedisiplinan, dan kerja sama.</p>
+</div>
+</div>
+
+<div class="event-card">
+<img src="images/ldko.jpg">
+<div class="event-content">
+<h3>Latihan Dasar Kepemimpinan Organisasi BEST 7</h3>
+<p>Kegiatan pembinaan siswa agar menjadi pribadi aktif, bertanggung jawab, dan berakhlak mulia.</p>
+</div>
+</div>
+
+<div class="event-card">
+<img src="images/Sertijab.JPG">
+<div class="event-content">
+<h3>Serah Terima Jabatan BEST 7</h3>
+<p>Penyusunan agenda dan program kerja organisasi untuk satu periode kepengurusan.</p>
+</div>
+</div>
+
+<div class="event-card">
+<img src="images/ldko.jpg">
+<div class="event-content">
+<h3>Kegiatan Kebersamaan</h3>
+<p>Dokumentasi kegiatan organisasi yang membangun solidaritas dan kekompakan pengurus.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="kepengurusan" class="page">
+<div class="title">
+<h2>Kepengurusan</h2>
+<p>Pilih periode kepengurusan BEST</p>
+</div>
+
+<div class="year-selector">
+<button class="active" onclick="showPeriod('periode2026', this)">2026 / 2027</button>
+<button onclick="showPeriod('periode2027', this)">2027 / 2028</button>
+<button onclick="showPeriod('periode2028', this)">2028 / 2029</button>
+</div>
+
+<div id="periode2026" class="period active">
+
+<div class="division-block">
+<h2>Ketua & Wakil Ketua BEST</h2>
+<div class="profile-grid top-leader">
+<div class="profile-card">
+<img src="images/Ketua dan Wakil Ketua BEST 7/ketua.jpeg">
+<h3>Ketua BEST</h3>
+<span class="member-name">Raissa Gavin Alhafizi</span>
+<p>Memimpin seluruh arah dan kegiatan organisasi BEST.</p>
+</div>
+
+<div class="profile-card">
+<img src="images/Ketua dan Wakil Ketua BEST 7/wakil.jpeg">
+<h3>Wakil Ketua BEST</h3>
+<span class="member-name">Achmad Fathir Azzamy</span>
+<p>Membantu ketua dalam koordinasi dan pelaksanaan program organisasi.</p>
+</div>
+</div>
+</div>
+
+<div class="division-block">
+<h2>Sekretaris</h2>
+<div class="profile-grid single-center">
+<div class="profile-card">
+<img src="images/sekretaris1.jpeg">
+<h3>Sekretaris</h3>
+<span class="member-name">Alyandra Nayaraputri Nugroho</span>
+<p>Mengelola administrasi, surat-menyurat, dan arsip organisasi.</p>
+</div>
+</div>
+</div>
+
+<div class="division-block">
+<h2>Bendahara</h2>
+<div class="profile-grid top-leader">
+<div class="profile-card">
+<img src="images/bendahara1.jpeg">
+<h3>Bendahara 1</h3>
+<span class="member-name">Hifzhi Alfarisi Supriadi</span>
+<p>Mengelola pemasukan dan pengeluaran organisasi.</p>
+</div>
+
+<div class="profile-card">
+<img src="images/bendahara2.jpeg">
+<h3>Bendahara 2</h3>
+<span class="member-name">Dzaky Ashraf Al Fajri</span>
+<p>Membantu pencatatan dan laporan keuangan.</p>
+</div>
+</div>
+</div>
+
+<div class="division-menu">
+<button class="active" onclick="showDivision('keagamaan', this)">Keagamaan</button>
+<button onclick="showDivision('keamanan', this)">Keamanan</button>
+<button onclick="showDivision('senbud', this)">Seni Budaya</button>
+<button onclick="showDivision('ldn', this)">Luar Dalam Negeri</button>
+<button onclick="showDivision('keperempuanan', this)">Keperempuanan</button>
+<button onclick="showDivision('menpora', this)">Menpora</button>
+<button onclick="showDivision('kesehatan', this)">Kesehatan</button>
+<button onclick="showDivision('literasi', this)">Keilmuan & Literasi</button>
+<button onclick="showDivision('sdm', this)">SDM</button>
+<button onclick="showDivision('wirausaha', this)">Kewirausahaan</button>
+<button onclick="showDivision('digitalisasi', this)">Komunikasi & Digitalisasi</button>
+</div>
+
+<div id="keagamaan" class="division-panel active">
+<div class="division-block"><h2>Divisi Keagamaan</h2><div class="profile-grid">
+<div class="profile-card"><img src="images/Keagamaan BEST 7/ketua.JPG"><h3>Ketua Bidang</h3><span class="member-name">Aqila Sofia Santoso</span><p>Memimpin program Divisi Keagamaan.</p></div>
+<div class="profile-card"><img src="images/Keagamaan BEST 7/anggota 1.JPG"><h3>Anggota 1</h3><span class="member-name">Rizqi Fairuz Rizaldi</span><p>Mendukung program kerja divisi.</p></div>
+<div class="profile-card"><img src="images/Keagamaan BEST 7/anggota 2.JPG"><h3>Anggota 2</h3><span class="member-name">Aqilah Uzhma Khairunnisa</span><p>Membantu pelaksanaan kegiatan divisi.</p></div>
+<div class="profile-card"><img src="images/Keagamaan BEST 7/anggota 3.JPG"><h3>Anggota 3</h3><span class="member-name">Najwa Syauqina Azzahra</span><p>Berperan aktif dalam seluruh program divisi.</p></div>
+</div></div>
+</div>
+
+<div id="keamanan" class="division-panel">
+<div class="division-block"><h2>Divisi Keamanan</h2><div class="profile-grid">
+<div class="profile-card"><img src="images/Keamanan BEST 7/ketua.JPG"><h3>Ketua Bidang</h3><span class="member-name">Keisha Luthfiyah</span><p>Memimpin program Divisi Keamanan.</p></div>
+<div class="profile-card"><img src="images/Keamanan BEST 7/anggota 1.JPG"><h3>Anggota 1</h3><span class="member-name">Mysha Asyifah Manciji</span><p>Mendukung program kerja divisi.</p></div>
+<div class="profile-card"><img src="images/Keamanan BEST 7/anggota 2.JPG"><h3>Anggota 2</h3><span class="member-name">Aulia Farah Nazhifah</span><p>Membantu pelaksanaan kegiatan divisi.</p></div>
+<div class="profile-card"><img src="images/Keamanan BEST 7/anggota 3.JPG"><h3>Anggota 3</h3><span class="member-name">Raihan Al Khalifi</span><p>Berperan aktif dalam seluruh program divisi.</p></div>
+</div></div>
+</div>
+
+<div id="senbud" class="division-panel">
+<div class="division-block"><h2>Divisi Seni dan Budaya</h2><div class="profile-grid">
+<div class="profile-card"><img src="images/Senbud BEST 7/ketua.JPG"><h3>Ketua Bidang</h3><span class="member-name">Hermosanina Narangsa Marsanto</span><p>Memimpin program Divisi Seni dan Budaya.</p></div>
+<div class="profile-card"><img src="images/Senbud BEST 7/anggota 1.JPG"><h3>Anggota 1</h3><span class="member-name">Zhafira Heparia Alimudin</span><p>Mendukung program kerja divisi.</p></div>
+<div class="profile-card"><img src="images/Senbud BEST 7/angoota 2.JPG"><h3>Anggota 2</h3><span class="member-name">Abdul Hisyam Sultanul Hanif Aulia</span><p>Membantu pelaksanaan kegiatan divisi.</p></div>
+<div class="profile-card"><img src="images/Senbud BEST 7/anggota 3.JPG"><h3>Anggota 3</h3><span class="member-name">Riovita Najla Kalila</span><p>Berperan aktif dalam seluruh program divisi.</p></div>
+</div></div>
+</div>
+
+<div id="ldn" class="division-panel">
+<div class="division-block"><h2>Divisi Luar Dalam Negeri</h2><div class="profile-grid">
+<div class="profile-card"><img src="images/Ldn BEST 7/ketua.JPG"><h3>Ketua Bidang</h3><span class="member-name">Hanna Kinanti Guntoro</span><p>Memimpin program Divisi Luar Dalam Negeri.</p></div>
+<div class="profile-card"><img src="images/Ldn BEST 7/anggota 1.JPG"><h3>Anggota 1</h3><span class="member-name">Queen Fathya Mumtaza Siregar</span><p>Mendukung program kerja divisi.</p></div>
+<div class="profile-card"><img src="images/Ldn BEST 7/anggota 2.JPG"><h3>Anggota 2</h3><span class="member-name">Naurah Syamsiah Hakim</span><p>Membantu pelaksanaan kegiatan divisi.</p></div>
+<div class="profile-card"><img src="images/Ldn BEST 7/anggota 3.JPG"><h3>Anggota 3</h3><span class="member-name">Adzkira Hayu Ariningtyas</span><p>Berperan aktif dalam seluruh program divisi.</p></div>
+</div></div>
+</div>
+
+<div id="keperempuanan" class="division-panel">
+<div class="division-block"><h2>Divisi Keperempuanan</h2><div class="profile-grid">
+<div class="profile-card"><img src="images/Keperempuanan BEST 7/ketua.JPG"><h3>Ketua Bidang</h3><span class="member-name">Putri Handara</span><p>Memimpin program Divisi Keperempuanan.</p></div>
+<div class="profile-card"><img src="images/Keperempuanan BEST 7/anggota 1.JPG"><h3>Anggota 1</h3><span class="member-name">Hilwa Zahrotus Sita Haryanto</span><p>Mendukung program kerja divisi.</p></div>
+<div class="profile-card"><img src="images/Keperempuanan BEST 7/anggota 2.JPG"><h3>Anggota 2</h3><span class="member-name">Aisyah Riska Septiani</span><p>Membantu pelaksanaan kegiatan divisi.</p></div>
+<div class="profile-card"><img src="images/Keperempuanan BEST 7/anggota 3.JPG"><h3>Anggota 3</h3><span class="member-name">Qonita Qurrota Qolbi</span><p>Berperan aktif dalam seluruh program divisi.</p></div>
+</div></div>
+</div>
+
+<div id="menpora" class="division-panel">
+<div class="division-block"><h2>Divisi Menpora</h2><div class="profile-grid">
+<div class="profile-card"><img src="images/Menpora BEST 7/ketua.JPG"><h3>Ketua Bidang</h3><span class="member-name">Hafzhi Alfarisi Supriadi</span><p>Memimpin program Divisi Menpora.</p></div>
+<div class="profile-card"><img src="images/Menpora BEST 7/anggota 1.JPG"><h3>Anggota 1</h3><span class="member-name">Muhammad Dimar Radian Sugiono</span><p>Mendukung program kerja divisi.</p></div>
+<div class="profile-card"><img src="images/Menpora BEST 7/anggota 2.JPG"><h3>Anggota 2</h3><span class="member-name">Asyifa Maharani</span><p>Membantu pelaksanaan kegiatan divisi.</p></div>
+<div class="profile-card"><img src="images/Menpora BEST 7/anggota 3.JPG"><h3>Anggota 3</h3><span class="member-name">Velvia Fatin Sahira</span><p>Berperan aktif dalam seluruh program divisi.</p></div>
+</div></div>
+</div>
+
+<div id="kesehatan" class="division-panel">
+<div class="division-block"><h2>Divisi Kesehatan</h2><div class="profile-grid">
+<div class="profile-card"><img src="images/Kesehatan BEST 7/ketua.JPG"><h3>Ketua Bidang</h3><span class="member-name">Nadhirah Aisyelia Putri</span><p>Memimpin program Divisi Kesehatan.</p></div>
+<div class="profile-card"><img src="images/Kesehatan BEST 7/anggota 1.JPG"><h3>Anggota 1</h3><span class="member-name">Asma Nur Azkiya</span><p>Mendukung program kerja divisi.</p></div>
+<div class="profile-card"><img src="images/Kesehatan BEST 7/anggota 2.JPG"><h3>Anggota 2</h3><span class="member-name">Andara Vanya</span><p>Membantu pelaksanaan kegiatan divisi.</p></div>
+<div class="profile-card"><img src="images/Kesehatan BEST 7/anggota 3.JPG"><h3>Anggota 3</h3><span class="member-name">Cindy Amellya Putri</span><p>Berperan aktif dalam seluruh program divisi.</p></div>
+</div></div>
+</div>
+
+<div id="literasi" class="division-panel">
+<div class="division-block"><h2>Divisi Keilmuan dan Literasi</h2><div class="profile-grid">
+<div class="profile-card"><img src="images/literasi-ketua.jpeg"><h3>Ketua Bidang</h3><span class="member-name">Alika Nayla Putri</span><p>Memimpin program Divisi Keilmuan dan Literasi.</p></div>
+<div class="profile-card"><img src="images/literasi-anggota1.jpeg"><h3>Anggota 1</h3><span class="member-name">Aisyah Nuha Zahira</span><p>Mendukung program kerja divisi.</p></div>
+<div class="profile-card"><img src="images/literasi-anggota2.jpeg"><h3>Anggota 2</h3><span class="member-name">Mozaika Nur Ramadhani</span><p>Membantu pelaksanaan kegiatan divisi.</p></div>
+<div class="profile-card"><img src="images/literasi-anggota3.jpeg"><h3>Anggota 3</h3><span class="member-name">Aura Yasmin Rafi Nur Aziz</span><p>Berperan aktif dalam seluruh program divisi.</p></div>
+</div></div>
+</div>
+
+<div id="sdm" class="division-panel">
+<div class="division-block"><h2>Divisi Sumber Daya Manusia</h2><div class="profile-grid">
+<div class="profile-card"><img src="images/sdm-ketua.jpeg"><h3>Ketua Bidang</h3><span class="member-name">Muhammad Naufal Ichiro Wiyoto</span><p>Memimpin program Divisi Sumber Daya Manusia.</p></div>
+<div class="profile-card"><img src="images/sdm-anggota1.jpeg"><h3>Anggota 1</h3><span class="member-name">Anneira Dzata Haifa Amir</span><p>Mendukung program kerja divisi.</p></div>
+<div class="profile-card"><img src="images/sdm-anggota2.jpeg"><h3>Anggota 2</h3><span class="member-name">Alif Thoriq Athallah</span><p>Membantu pelaksanaan kegiatan divisi.</p></div>
+<div class="profile-card"><img src="images/sdm-anggota3.jpeg"><h3>Anggota 3</h3><span class="member-name">Tsuraya Lathifah</span><p>Berperan aktif dalam seluruh program divisi.</p></div>
+</div></div>
+</div>
+
+<div id="wirausaha" class="division-panel">
+<div class="division-block"><h2>Divisi Kewirausahaan</h2><div class="profile-grid">
+<div class="profile-card"><img src="images/kewirausahaan-ketua.jpeg"><h3>Ketua Bidang</h3><span class="member-name">Dzaihaq Kaitsar Mudzafi</span><p>Memimpin program Divisi Kewirausahaan.</p></div>
+<div class="profile-card"><img src="images/kewirausahaan-anggota1.jpeg"><h3>Anggota 1</h3><span class="member-name">Ikhlas Qashash Karindra</span><p>Mendukung program kerja divisi.</p></div>
+<div class="profile-card"><img src="images/kewirausahaan-anggota2.jpeg"><h3>Anggota 2</h3><span class="member-name">Keisha Febriana Dwi Hanifah</span><p>Membantu pelaksanaan kegiatan divisi.</p></div>
+<div class="profile-card"><img src="images/kewirausahaan-anggota3.jpeg"><h3>Anggota 3</h3><span class="member-name">Tazkiyatu Nafsi</span><p>Berperan aktif dalam seluruh program divisi.</p></div>
+</div></div>
+</div>
+
+<div id="digitalisasi" class="division-panel">
+<div class="division-block"><h2>Divisi Komunikasi dan Digitalisasi</h2><div class="profile-grid">
+<div class="profile-card"><img src="images/digitalisasi-ketua.jpeg"><h3>Ketua Bidang</h3><span class="member-name">Dzahra Khairunnisa Putri Pujianto</span><p>Memimpin program Divisi Komunikasi dan Digitalisasi.</p></div>
+<div class="profile-card"><img src="images/digitalisasi-anggota1.jpeg"><h3>Anggota 1</h3><span class="member-name">Vanbelt Muhammad Baday</span><p>Mendukung program kerja divisi.</p></div>
+<div class="profile-card"><img src="images/digitalisasi-anggota2.jpeg"><h3>Anggota 2</h3><span class="member-name">Tisza Aisy Hafiy Ramadhan</span><p>Membantu pelaksanaan kegiatan divisi.</p></div>
+<div class="profile-card"><img src="images/digitalisasi-anggota3.jpeg"><h3>Anggota 3</h3><span class="member-name">Daffa Fakhrul Arifin</span><p>Berperan aktif dalam seluruh program divisi.</p></div>
+</div></div>
+</div>
+
+</div>
+
+<div id="periode2027" class="period">
+<div class="card">
+<h3>Periode 2027 / 2028</h3>
+<p>Data kepengurusan periode ini belum tersedia.</p>
+</div>
+</div>
+
+<div id="periode2028" class="period">
+<div class="card">
+<h3>Periode 2028 / 2029</h3>
+<p>Data kepengurusan periode ini belum tersedia.</p>
+</div>
+</div>
+</section>
+
+<section id="saran" class="page">
+<div class="title">
+<h2>Kritik & Saran</h2>
+<p>Kirim masukan terbaik untuk BEST</p>
+</div>
+
+<div class="feedback-frame">
+<iframe src="https://form.typeform.com/to/oOY5HMzi"></iframe>
+</div>
+</section>
+
+<footer>
+© 2026 BEST SMPIT FITRAH HANNIAH — ALL RIGHTS RESERVED
+</footer>
+
+<script>
+let isChanging = false;
+
+function showPage(id){
+const target = document.getElementById(id);
+if(!target || isChanging) return;
+
+isChanging = true;
+
+document.querySelectorAll('.page').forEach(page=>{
+page.classList.remove('active');
+});
+
+setTimeout(()=>{
+target.classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+isChanging = false;
+},150);
+}
+
+function showPeriod(id, btn){
+const target = document.getElementById(id);
+if(!target || isChanging) return;
+
+isChanging = true;
+
+document.querySelectorAll('.period').forEach(p=>p.classList.remove('active'));
+document.querySelectorAll('.year-selector button').forEach(b=>b.classList.remove('active'));
+
+setTimeout(()=>{
+target.classList.add('active');
+btn.classList.add('active');
+isChanging = false;
+},150);
+}
+
+function showDivision(id, btn){
+const target = document.getElementById(id);
+if(!target || isChanging) return;
+
+isChanging = true;
+
+document.querySelectorAll('.division-panel').forEach(d=>{
+d.classList.remove('active');
+});
+
+document.querySelectorAll('.division-menu button').forEach(b=>{
+b.classList.remove('active');
+});
+
+setTimeout(()=>{
+target.classList.add('active');
+btn.classList.add('active');
+isChanging = false;
+},180);
+}
+</script>
+
+</body>
+</html>
